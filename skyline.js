@@ -14,7 +14,7 @@ function skyline(day) {
   });
   const buildings = [[-4,38,33],[28,50,18],[49,47,37],[98,22,22],[129,43,33],[167,63,38],[211,42,19],[238,86,24],[271,42,20],[302,66,33],[342,44,22],[367,28,44],[454,64,32]];
   const trees = [[6,252,31],[40,265,14],[208,252,17],[306,257,19],[328,260,32],[349,259,21],[391,255,16],[424,261,23],[461,250,35],[484,259,25]];
-  return `<svg viewBox="0 0 480 304" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  return `<svg class="${day ? 'daylight' : 'night'}" viewBox="0 0 480 304" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="sky" x2="0" y2="1">
         <stop stop-color="${mix('#2474b5','#19275b')}"/>

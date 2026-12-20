@@ -171,16 +171,23 @@ dialog a,#retry {color:var(--blue);font-weight:550;font-size:15px}
   .panel,aside {width:100%}
   aside {display:contents}
   .weather {order:-1}
-  .hero {aspect-ratio:auto;min-height:0;height:clamp(220px,58vw,305px)}
-  #current {padding:13px 18px}
-  #current h2 {font-size:15px}
-  .temperature {font-size:44px;margin-top:2px;gap:8px}
-  .condition {font-size:15px;margin:0 0 2px}
+  .hero {aspect-ratio:auto;min-height:106px;display:flex;align-items:center}
+  #skyline {background:linear-gradient(#19275b,#545391)}
+  #skyline:has(.daylight) {background:linear-gradient(#2474b5,#438fc5)}
+  #skyline svg {width:min(60%,190px);margin-left:auto;mask-image:linear-gradient(90deg,transparent,#000 25%)}
+  #current {padding:10px 16px}
+  #current h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #current p {font-size:14px}
+  #retry {margin-top:8px}
+  .temperature {font-size:36px;letter-spacing:-1.5px;margin:0;gap:8px}
+  .temperature .weather-icon {width:32px;height:32px}
+  .condition {font-size:15px;margin:2px 0}
   .feels {font-size:12px}
-  #hourly {padding:12px 4px}
-  .hour {gap:4px;font-size:12px}
-  .weather-icon {height:25px;width:29px}
-  .hour b {font-size:15px}
+  #hourly {padding:8px 4px}
+  .hour {grid-template-columns:auto auto;align-items:center;justify-content:center;gap:2px;font-size:12px}
+  .hour time {grid-column:1/-1}
+  .hour .weather-icon {width:20px;height:20px}
+  .hour b {font-size:14px}
   .forecast {padding:20px}
   .trip {min-height:56px}
   .panel {border-radius:18px}
@@ -215,6 +222,11 @@ dialog a,#retry {color:var(--blue);font-weight:550;font-size:15px}
   .trip {gap:9px}
   .eta small {font-size:13px}
   .day {grid-template-columns:1.55fr .7fr 1fr 2fr}
+}
+@media(max-width:380px){
+  .hour {gap:2px 1px}
+  .hour .weather-icon {width:16px}
+  .hour b {font-size:12px;letter-spacing:-.3px}
 }
 @media(max-width:365px){
   #filters .icon,.logo,#statusBtn .icon,.stop .icon:first-child {display:none}

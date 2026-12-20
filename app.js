@@ -308,7 +308,7 @@ function renderWeather() {
   $('hourly').hidden=false;
   $('hourly').innerHTML=h.time.slice(start,start+6).map((t,j)=>{
     const i=start+j;
-    return `<div class="hour">${clock.format(t*1000)}${weatherIcon(h.weather_code[i],h.is_day[i])}<b>${degrees(h.temperature_2m[i])}</b></div>`;
+    return `<div class="hour"><time>${clock.format(t*1000)}</time>${weatherIcon(h.weather_code[i],h.is_day[i])}<b>${degrees(h.temperature_2m[i])}</b></div>`;
   }).join('');
   const lo = Math.min(...d.temperature_2m_min);
   const span = Math.max(...d.temperature_2m_max)-lo || 1;
