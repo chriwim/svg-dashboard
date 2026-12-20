@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+  Static hosting: publish index.html, style.css, app.js, skyline.js and timetable.js
+  together. You can also open this file directly. No build or API key is needed.
+
+  Optional live estimates: include functions/api/monitor.js at the project root
+  when using Cloudflare Pages with Git integration. For a custom domain, set
+  useMonitor to true in app.js. Without this function, arrivals use local GTFS.
+
+  To update the schedule, download the Wiener Linien feed from
+  https://www.wienerlinien.at/ogd_realtime/doku/ogd/gtfs/gtfs.zip
+  and run node tools/timetable.mjs path/to/gtfs.zip, then republish timetable.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f8">
+  <title>Donaufeld · Arrivals & weather</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e52e3e'/%3E%3Cpath d='M6 7h5l5 13 5-13h5l-8 19h-4z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="timetable.js"></script>
+  <script defer src="skyline.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="tram" viewBox="0 0 24 24">
+      <path d="M9 1h6l-3 3m-7 16 2-2m12 2-2-2M4 22h16"/>
+      <rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 12h16M8 15h1m6 0h1M12 4v8"/>
+    </symbol>
+    <symbol id="bus" viewBox="0 0 24 24">
+      <rect x="4" y="2.5" width="16" height="17" rx="3"/><path d="M4 6h16M4 13h16M8 16h1m6 0h1M6.5 20v1.5m11-1.5v1.5M1.5 8v3m21-3v3"/>
+    </symbol>
+    <symbol id="walk" viewBox="0 0 24 24">
+      <circle cx="14" cy="3.3" r="2" fill="currentColor" stroke="none"/>
+      <path d="m6 22 4-5 2-10-5 3-1 4m6-7 3 5 4 1m-8 1 4 3 1 5"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+    </symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M21 4v6h-6m-12 10v-6h6M4 9a8.6 8.6 0 0 1 14.2-3L21 10M3 14l3 4a8.6 8.6 0 0 0 14-3"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 52 52" aria-hidden="true">
+          <rect width="52" height="52" rx="15" fill="#e52c3b"/>
+          <g stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 7h10l-5 6M13 44l6-8m20 8-6-8M16 41h20"/>
+            <rect x="13" y="13" width="26" height="23" rx="5" fill="white"/>
+            <path stroke="#e52c3b" stroke-width="8.5" stroke-linecap="butt" d="M15.5 22H36.5"/>
+            <path d="M26 17v10"/><path stroke="#e52c3b" stroke-width="3" d="M18 31h1m14 0h1"/>
+          </g>
+        </svg>
+        <div><h1>Donaufeld</h1><p>Floridsdorf, Vienna</p></div>
+      </div>
+      <div class="clock-area">
+        <div id="date"></div>
+        <time id="clock"></time>
+        <button id="refreshBtn" title="Refresh dashboard" aria-label="Refresh dashboard"><svg class="icon"><use href="#refresh"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel board" aria-labelledby="arrivals">
+      <div class="heading">
+        <h2 id="arrivals">Next arrivals</h2>
+        <div id="filters" role="group" aria-label="Transport mode">
+          <button data-mode="all" aria-pressed="true">All</button>
+          <button data-mode="bus" aria-pressed="false"><svg class="icon"><use href="#bus"/></svg>Bus</button>
+          <button data-mode="tram" aria-pressed="false"><svg class="icon"><use href="#tram"/></svg>Tram</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="stop">
+          <svg class="icon"><use href="#pin"/></svg><span id="stopText">All stops</span><svg class="icon"><use href="#down"/></svg>
+          <select id="station" aria-label="Filter by stop"><option value="">All stops</option></select>
+        </label>
+        <label class="walk-filter" title="Hide arrivals sooner than the estimated walk to each stop">
+          <input type="checkbox" id="allowWalk" checked>
+          Allow walk time
+        </label>
+        <button id="statusBtn"><svg class="icon"><use href="#time"/></svg><span id="status">Scheduled</span></button>
+      </div>
+      <div id="list"></div>
+      <button id="more" hidden>Show more arrivals</button>
+    </section>
+    <aside aria-label="Weather forecast">
+      <section class="panel weather">
+        <div class="hero">
+          <div id="skyline" aria-hidden="true"></div>
+          <div id="current"><h2>Local weather</h2><p>Getting forecast…</p></div>
+        </div>
+        <div id="hourly" aria-label="Hourly forecast"></div>
+      </section>
+      <section class="panel forecast">
+        <h2>5-day forecast</h2>
+        <div id="daily"></div>
+      </section>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <span>Data from <a href="https://www.wienerlinien.at/open-data">Stadt Wien – Wiener Linien</a>, <a href="https://open-meteo.com/">Open-Meteo</a> &amp; <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</span>
+    <span id="updated" role="status"></span>
+  </footer>
+  <dialog aria-labelledby="dialogTitle">
+    <form method="dialog"><button aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></form>
+    <div id="details"></div>
+  </dialog>
+  <noscript>Enable JavaScript to see the Vienna timetable and weather.</noscript>
+</body>
+</html>

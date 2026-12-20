@@ -1,0 +1,228 @@
+:root {
+  --ink: #172035;
+  --muted: #647084;
+  --border: #e6e9ef;
+  --red: #df2c3c;
+  --blue: #2863cf;
+  font: 16px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: #f3f5f8;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+* {box-sizing:border-box}
+body,h1,h2,p {margin:0}
+button,select {font:inherit;color:inherit;cursor:pointer}
+button {border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+[hidden] {display:none!important}
+:focus-visible,.stop:focus-within {outline:3px solid #5997ff;outline-offset:3px;border-radius:6px}
+a {color:inherit;text-underline-offset:3px}
+.symbols {position:absolute;width:0;height:0}
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.icon {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap {width:min(1192px,92%);margin:auto}
+header {background:white;border-bottom:1px solid var(--border)}
+.top,.brand,.clock-area,.heading,.toolbar,.stop,footer,.place,.trip,.badge,.condition,.range,.times li {display:flex;align-items:center}
+.top,.heading,.toolbar,footer,.times li {justify-content:space-between}
+.top {min-height:104px}
+.brand {gap:16px}
+.logo {width:52px}
+h1 {font-size:28px;letter-spacing:-1.1px;line-height:1.18}
+.brand p {font-size:15px;margin-top:3px;color:var(--muted)}
+.clock-area {gap:23px}
+#date {font-size:16px;font-weight:500;color:#536075}
+#clock {border-left:1px solid #dfe3ea;padding-left:23px;font-size:34px;font-weight:650;line-height:1;letter-spacing:-1.4px}
+#refreshBtn,dialog button {width:42px;height:42px;border-radius:50%;border:1px solid #dce1e8}
+#refreshBtn:hover,dialog button:hover,#more:hover {background:#f4f6f9}
+.busy .icon {animation:spin 1s linear infinite}
+@keyframes spin {to{transform:rotate(360deg)}}
+main.wrap {display:grid;grid-template-columns:1.49fr 1fr;gap:24px;align-items:start;margin-top:30px}
+.panel,dialog {background:white;border:1px solid #e3e7ed;border-radius:22px;box-shadow:0 3px 9px #25365805,0 1px 2px #25365804;overflow:hidden}
+.heading {padding:24px 28px 20px;gap:10px}
+h2 {font-size:25px;letter-spacing:-.8px;line-height:1.22}
+#filters {display:flex;background:#f0f2f6;border-radius:30px;padding:4px;gap:2px}
+#filters button {font-size:14px;font-weight:550;padding:0 16px;min-height:35px;border-radius:28px;color:#516077}
+#filters .icon {width:17px;height:17px}
+#filters button[aria-pressed=true] {background:var(--ink);color:white;box-shadow:0 2px 3px #1623391c}
+#filters button:hover:not([aria-pressed=true]) {background:#e2e7ee}
+.toolbar {margin:0 28px 12px;font-size:14px;min-height:34px;gap:8px}
+.stop {min-width:0}
+#stopText {text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#statusBtn,.walk-filter {flex:none}
+.walk-filter {display:flex;align-items:center;gap:7px;min-height:34px;cursor:pointer;font-size:13px;color:#536075;margin-right:auto;margin-left:12px}
+.walk-filter input {margin:0;width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+.stop {position:relative;gap:6px;font-weight:550;min-height:36px}
+.stop select {position:absolute;inset:0;width:100%;opacity:0}
+.toolbar .icon {width:17px;height:17px}
+#statusBtn {color:var(--muted);font-size:13px;min-height:36px}
+#statusBtn.live {color:#087759}
+#statusBtn:hover,.stop:hover {color:var(--blue)}
+#list {margin:0 28px}
+.trip {width:100%;min-height:55px;gap:17px;text-align:left;justify-content:flex-start;padding:8px 0}
+.trip+.trip {border-top:1px solid var(--border)}
+.trip:hover {background:#f8fafc;box-shadow:0 0 0 10px #f8fafc;clip-path:inset(0 -10px)}
+.badge {flex:none;justify-content:center;width:79px;height:38px;gap:6px;color:white;font-size:18px;font-weight:700;letter-spacing:-.4px;border-radius:10px;background:var(--red)}
+.badge.bus {background:var(--blue)}
+.badge .icon {width:21px;height:21px;stroke-width:1.8}
+.direction {font-size:18px;font-weight:600;letter-spacing:-.35px;overflow-wrap:anywhere}
+.station-group+.station-group {margin-top:7px}
+.place {gap:7px;margin:0 -10px;padding:10px;border-radius:9px;background:#eff3f9;color:#34435c;font-size:16px;font-weight:650;letter-spacing:-.2px}
+.place .icon {width:17px;height:17px;stroke-width:2}
+.walk {margin-left:auto;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:13px;font-weight:500;letter-spacing:0;color:#536075}
+.eta {margin-left:auto;text-align:right;white-space:nowrap}
+.eta strong {font-size:23px;letter-spacing:-.65px;font-weight:650;line-height:1.1}
+.eta small {font-size:15px;font-weight:550;letter-spacing:0}
+.eta time {display:block;font-size:14px;color:var(--muted);margin-top:3px}
+@media(min-width:1000px){
+  .eta {display:flex;flex-direction:row-reverse;align-items:center;gap:22px}
+  .eta strong {min-width:76px}
+  .eta time {margin:0;font-size:15px}
+  .trip {min-height:54px;padding-block:7px}
+}
+.trip>.icon {width:17px;color:#8e99a9}
+#more {width:100%;border-top:1px solid var(--border);font-size:14px;font-weight:600;min-height:57px}
+#more .icon {width:17px}
+.empty {color:var(--muted);padding:30px 0;border-top:1px solid var(--border)}
+aside {display:grid;gap:22px;min-width:0}
+.hero {position:relative;isolation:isolate;color:white;background:linear-gradient(#253365,#746da0);aspect-ratio:480/304;min-height:266px}
+#skyline {position:absolute;inset:0;z-index:-1}
+#skyline svg {width:100%;height:100%;display:block}
+#current {padding:22px 26px;text-shadow:0 1px 4px #18284744}
+#skyline::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 0% 40%,#10193045,transparent)}
+#current h2 {font-size:18px;letter-spacing:-.3px;font-weight:600}
+.temperature {display:flex;align-items:center;gap:16px;margin:4px 0 0;font-weight:550;font-size:62px;line-height:1.04;letter-spacing:-3px}
+.temperature .weather-icon {width:55px;height:55px;filter:drop-shadow(0 2px 4px #11204a22)}
+.condition {font-size:19px;font-weight:550;letter-spacing:-.2px;margin:2px 0}
+.feels {font-size:14px;font-weight:500}
+#hourly {display:grid;grid-template-columns:repeat(6,1fr);padding:21px 14px 23px;text-align:center;font-size:14px;color:#556175}
+.hour {display:grid;justify-items:center;gap:10px}
+.hour b {font-weight:600;font-size:18px;color:var(--ink)}
+.weather-icon {height:32px;width:36px;display:block}
+.forecast {padding:23px 26px 10px}
+.forecast h2 {font-size:21px;letter-spacing:-.55px;margin-bottom:12px}
+.day {display:grid;align-items:center;grid-template-columns:1.55fr .8fr 1fr 2.4fr;gap:10px;min-height:55px;border-top:1px solid var(--border);font-size:15px;font-weight:500}
+.day:first-child {border-top:none}
+.day .weather-icon {width:32px;height:30px}
+.rain {display:flex;align-items:center;gap:4px;color:#386cae;font-size:13px}
+.rain .icon {width:14px;height:14px;fill:#78b1ff;stroke:none}
+.range {gap:10px;justify-content:flex-end}
+.low {color:var(--muted)}
+.range b {min-width:24px;text-align:right;font-weight:600}
+.track {position:relative;background:#edf0f5;flex:1;height:6px;border-radius:8px}
+.track i {position:absolute;inset-block:0;border-radius:inherit;background:linear-gradient(90deg,#74aff9,#f2c55c)}
+footer.wrap {font-size:12px;color:var(--muted);padding:22px 0 28px;gap:12px;flex-wrap:wrap}
+footer a {text-decoration:none}
+footer a:hover {text-decoration:underline}
+dialog {width:min(425px,92%);padding:28px;color:var(--ink);max-height:90dvh;overflow-y:auto}
+dialog::backdrop {background:#131e3866;backdrop-filter:blur(3px)}
+dialog form {float:right}
+dialog button {width:34px;height:34px}
+dialog h2 {font-size:22px;margin:14px 0 8px}
+dialog p {margin:16px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+dialog a,#retry {color:var(--blue);font-weight:550;font-size:15px}
+.times {margin:22px 0;padding:0}
+.times li {border-top:1px solid var(--border);padding:12px 0}
+.times li span {color:var(--muted);font-size:14px}
+#retry {background:white;border-radius:16px;margin-top:20px;padding:6px 14px}
+@media(max-width:1120px){
+  .wrap {width:94%}
+  main.wrap {gap:18px;grid-template-columns:1.35fr 1fr}
+  .heading {padding:20px}
+  .toolbar,#list {margin-inline:20px}
+  .trip {gap:12px}
+  #filters button {padding:0 12px}
+  .forecast {padding-inline:19px}
+  .day {gap:6px;font-size:14px}
+  #current {padding:18px 22px}
+  .temperature {font-size:54px}
+  .badge {width:72px}
+  .direction {font-size:17px}
+  .place {font-size:15px}
+}
+@media(max-width:920px){
+  .wrap {width:95%}
+  main.wrap {grid-template-columns:minmax(0,1.3fr) minmax(325px,1fr);gap:12px}
+  h2 {font-size:21px}
+  #filters button {font-size:13px;padding:0 10px;gap:5px}
+  .trip {gap:10px}
+  .trip>.icon {display:none}
+  .heading {padding:18px 14px 12px}
+  .toolbar,#list {margin-inline:15px}
+  .forecast {padding-inline:14px}
+  .range {gap:5px}
+  #hourly {padding-inline:5px;font-size:13px}
+  .hero {min-height:245px}
+  .temperature {font-size:48px}
+  .temperature .weather-icon {width:40px;height:40px}
+  .condition {font-size:16px}
+}
+@media(max-width:780px){
+  .wrap {width:min(94%,560px)}
+  .top {min-height:82px}
+  .brand {gap:10px}
+  .logo {width:41px}
+  h1 {font-size:22px}
+  .brand p {font-size:12px}
+  #date {display:none}
+  #clock {padding:0;border:0;font-size:25px}
+  .clock-area {gap:12px}
+  #refreshBtn {width:35px;height:35px}
+  main.wrap {display:flex;flex-direction:column;gap:16px;margin-top:16px}
+  .panel,aside {width:100%}
+  aside {display:contents}
+  .weather {order:-1}
+  .hero {aspect-ratio:auto;min-height:0;height:clamp(220px,58vw,305px)}
+  #current {padding:13px 18px}
+  #current h2 {font-size:15px}
+  .temperature {font-size:44px;margin-top:2px;gap:8px}
+  .condition {font-size:15px;margin:0 0 2px}
+  .feels {font-size:12px}
+  #hourly {padding:12px 4px}
+  .hour {gap:4px;font-size:12px}
+  .weather-icon {height:25px;width:29px}
+  .hour b {font-size:15px}
+  .forecast {padding:20px}
+  .trip {min-height:56px}
+  .panel {border-radius:18px}
+  .badge {width:65px;height:34px;gap:4px;font-size:16px;border-radius:8px}
+  .badge .icon {width:18px;height:18px}
+  .direction {font-size:16px}
+  .eta strong {font-size:20px}
+  .eta time,.walk {font-size:12px}
+  .place {margin-inline:-5px;padding:9px 6px;font-size:14px;gap:4px}
+  footer.wrap {line-height:1.8}
+}
+@media(max-width:515px), (min-width:781px) and (max-width:920px) {
+  .toolbar {gap:0 5px;font-size:12px}
+  .walk-filter,#statusBtn {margin:0;font-size:11px;gap:4px}
+  .stop {gap:3px}
+  .toolbar .icon {width:15px}
+}
+@media(max-width:440px){
+  .logo {width:36px}
+  .brand {gap:7px}
+  .brand p {font-size:11px}
+  .clock-area {gap:8px}
+  #clock {font-size:22px}
+  #refreshBtn {width:31px;height:31px}
+  #refreshBtn .icon {width:17px}
+  .heading {padding-inline:12px}
+  .heading h2 {font-size:19px}
+  #filters {gap:0;padding:3px}
+  #filters button {min-height:32px;font-size:12px;gap:4px;padding-inline:9px}
+  #filters .icon {width:15px;height:15px}
+  #list,.toolbar {margin-inline:12px}
+  .trip {gap:9px}
+  .eta small {font-size:13px}
+  .day {grid-template-columns:1.55fr .7fr 1fr 2fr}
+}
+@media(max-width:365px){
+  #filters .icon,.logo,#statusBtn .icon,.stop .icon:first-child {display:none}
+  .place {font-size:13px}
+  .walk {font-size:11px;gap:2px}
+  .direction {font-size:14px}
+  .badge {width:56px;font-size:14px}
+  .trip {gap:6px}
+  .heading h2 {font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.busy .icon{animation:none}}
